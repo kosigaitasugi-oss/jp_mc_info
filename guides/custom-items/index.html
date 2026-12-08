@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>カスタムアイテム制作 | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="topbar"><a class="brand" href="../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../#categories">カテゴリー</a><a href="../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header><main class="section" style="padding-top:48px"><div class="eyebrow">CUSTOM CONTENT</div><h1 style="font-size:clamp(32px,5vw,52px)">カスタムアイテムを<br><em>作成する</em></h1><p style="color:var(--muted)">独自のアイテムを追加するには、ビヘイビアーパック側のアイテム定義と、必要に応じてリソースパック側のテクスチャやモデルを用意します。</p><article class="doc"><h2>制作の基本的な流れ</h2><ol><li>ビヘイビアーパックとリソースパックのフォルダーを作成します。</li><li>それぞれに <code>manifest.json</code> を用意し、新しいUUIDを設定します。</li><li>アイテム用JSONを正しいフォルダーに配置します。</li><li>画像やモデルなどのアセットを対応する場所に保存します。</li><li>開発用パックフォルダーへ配置します。</li><li>Minecraftで両方のパックを有効にしたワールドを作成します。</li><li>クリエイティブ、またはチートを有効にしたサバイバルで動作を確認します。</li></ol></article><article class="doc"><h2>ビヘイビアーパック側のアイテム定義例</h2><p>公式チュートリアルのシンプルなカスタムアイテム例では、識別子、最大スタック数、アイコン、表示名を定義しています。</p><pre><code>{
+  "format_version": "1.20.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "demo:goo",
+      "category": "Items"
+    },
+    "components": {
+      "minecraft:max_stack_size": 16,
+      "minecraft:icon": {
+        "texture": "demo:goo"
+      },
+      "minecraft:display_name": {
+        "value": "Weird Goo"
+      }
+    }
+  }
+}</code></pre><p>この例では、アイテム定義を <code>development_behavior_packs/パック名/items/goo.json</code> に保存します。識別子 <code>demo:goo</code> は名前空間とアイテム名を組み合わせたものです。</p></article><article class="doc"><h2>リソースパック側のテクスチャ登録</h2><p>アイテムの見た目に独自テクスチャを使う場合は、PNG画像を <code>textures/items/</code> に置き、<code>textures/item_texture.json</code> で識別子と画像パスを関連付けます。</p><pre><code>{
+  "resource_pack_name": "Goo Resource Pack",
+  "texture_data": {
+    "demo:goo": {
+      "textures": "textures/items/goo"
+    }
+  }
+}</code></pre><p>この例では画像ファイルを <code>textures/items/goo.png</code> として配置します。JSON内のテクスチャパスには拡張子を含めない形式が使われています。</p></article><article class="doc"><h2>装備できるアイテム</h2><p>公式チュートリアルでは、アイテムをオフハンドに装備できるようにする例も紹介されています。</p><pre><code>"minecraft:wearable": {
+  "dispensable": true,
+  "slot": "slot.weapon.offhand"
+}</code></pre><p>装備アイテムでは、手に持ったときや装備したときのモデル・テクスチャ表示のため、リソースパック側にattachableやgeometryなどのファイルが必要になる場合があります。</p></article><article class="doc"><h2>動作確認</h2><p>公式チュートリアルの例では、次のようなgiveコマンドでカスタムアイテムを取得します。</p><pre><code>/give @s demo:goo</code></pre><p>パックの識別子やファイル名・配置場所を間違えると読み込まれないことがあります。コンテンツログを確認し、フォルダー構成とJSONの書式を見直してください。</p><p class="tip"><b>UUIDの注意：</b>各パック・各モジュールにはそれぞれ異なるUUIDを設定します。サンプルのUUIDや識別子をそのまま製品用に使わないでください。</p></article><section class="official-section"><div><div class="eyebrow">SOURCE</div><h2>公式チュートリアル</h2><p>このページはMicrosoft Learnの「How to Add Custom Items」をもとに要点を日本語でまとめたものです。複雑なアイテム、装備、染色などの完全なJSON例は公式記事を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/documents/Items?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式アイテム制作ガイド ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：MicrosoftDocs/minecraft-creator「How to Add Custom Items」。CC BY 4.0に基づき翻訳・要約・再構成しています。非公式翻訳です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../">トップへ戻る</a></footer></body></html>
