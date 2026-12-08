@@ -34,12 +34,12 @@
     <section id="categories" class="section">
       <div class="section-heading"><div><div class="eyebrow">EXPLORE</div><h2>カテゴリーから探す</h2></div><span id="result-count">6 件</span></div>
       <div id="cards" class="cards">
-        <a class="card" data-search="はじめに 開発環境 アドオン 基本" href="#guide"><span class="card-icon green">⌂</span><h3>はじめに</h3><p>開発環境、アドオンの基本、制作の流れ。</p><span class="card-foot">基礎ガイド <b>→</b></span></a>
-        <a class="card" data-search="manifest json マニフェスト uuid バージョン" href="#manifest"><span class="card-icon blue">{ }</span><h3>manifest.json</h3><p>アドオンの名前、UUID、バージョン、モジュール。</p><span class="card-foot">設定ファイル <b>→</b></span></a>
-        <a class="card" data-search="script api javascript スクリプト" href="#script-api"><span class="card-icon purple">JS</span><h3>Script API</h3><p>JavaScriptでワールドやプレイヤーを操作。</p><span class="card-foot">APIガイド <b>→</b></span></a>
-        <a class="card" data-search="ビヘイビアーパック behavior pack" href="#guide"><span class="card-icon orange">▦</span><h3>ビヘイビアーパック</h3><p>エンティティやアイテムなどの動作を定義。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
-        <a class="card" data-search="リソースパック resource pack テクスチャ" href="#guide"><span class="card-icon pink">▧</span><h3>リソースパック</h3><p>テクスチャ、モデル、サウンドなどの見た目。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
-        <a class="card" data-search="コマンド json minecraft" href="#guide"><span class="card-icon yellow">⌘</span><h3>コマンド・JSON</h3><p>コマンドや各種JSONファイルの基礎。</p><span class="card-foot">リファレンス <b>→</b></span></a>
+        <a class="card" data-search="はじめに 開発環境 アドオン 基本" href="guides/addon-development-workflow.html"><span class="card-icon green">⌂</span><h3>はじめに</h3><p>開発環境、アドオンの基本、制作の流れ。</p><span class="card-foot">基礎ガイド <b>→</b></span></a>
+        <a class="card" data-search="manifest json マニフェスト uuid バージョン" href="guides/manifest/"><span class="card-icon blue">{ }</span><h3>manifest.json</h3><p>アドオンの名前、UUID、バージョン、モジュール。</p><span class="card-foot">設定ファイル <b>→</b></span></a>
+        <a class="card" data-search="script api javascript スクリプト" href="guides/script-api/"><span class="card-icon purple">JS</span><h3>Script API</h3><p>JavaScriptでワールドやプレイヤーを操作。</p><span class="card-foot">APIガイド <b>→</b></span></a>
+        <a class="card" data-search="ビヘイビアーパック behavior pack" href="guides/packs/"><span class="card-icon orange">▦</span><h3>ビヘイビアーパック</h3><p>エンティティやアイテムなどの動作を定義。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
+        <a class="card" data-search="リソースパック resource pack テクスチャ" href="guides/packs/"><span class="card-icon pink">▧</span><h3>リソースパック</h3><p>テクスチャ、モデル、サウンドなどの見た目。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
+        <a class="card" data-search="コマンド json minecraft" href="guides/commands/"><span class="card-icon yellow">⌘</span><h3>コマンド・JSON</h3><p>コマンドや各種JSONファイルの基礎。</p><span class="card-foot">リファレンス <b>→</b></span></a>
       </div>
       <p id="no-results" class="no-results" hidden>一致するガイドがありません。別のキーワードで検索してください。</p>
     </section>
@@ -89,6 +89,16 @@ world.afterEvents.playerSpawn.subscribe((event) => {
         <p>企画、開発環境の準備、テスト、Gitによるバージョン管理、リリースまでを解説。</p>
         <span class="card-foot">日本語訳を読む <b>→</b></span>
       </a>
+    </section>
+
+
+    <section class="section">
+      <div class="section-heading"><div><div class="eyebrow">MORE GUIDES</div><h2>制作テーマ別ガイド</h2></div></div>
+      <div class="cards">
+        <a class="card" href="guides/custom-items/"><span class="card-icon purple">✦</span><h3>カスタムアイテム</h3><p>独自アイテムのJSON、テクスチャ、装備表示の基本。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
+        <a class="card" href="guides/commands/"><span class="card-icon yellow">⌘</span><h3>コマンドリファレンス</h3><p>execute、fill、give、scoreboardなどを解説。</p><span class="card-foot">コマンド一覧 <b>→</b></span></a>
+        <a class="card" href="guides/packs/"><span class="card-icon green">▦</span><h3>パックの仕組み</h3><p>BP・RPの役割、フォルダー構成、連携方法。</p><span class="card-foot">基礎を読む <b>→</b></span></a>
+      </div>
     </section>
 
     <section class="official-section" id="official">
