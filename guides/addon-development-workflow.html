@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アドオン開発のワークフロー | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="topbar"><a class="brand" href="../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../#categories">カテゴリー</a><a href="../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header>
+<main class="section" style="padding-top:55px">
+<div class="eyebrow">ADD-ON DEVELOPMENT / WORKFLOW</div><h1 style="font-size:clamp(32px,5vw,52px)">アドオン開発の<br><em>ワークフロー</em></h1>
+<p style="color:var(--muted)">企画からテスト、バージョン管理、配布まで。Minecraft Bedrock Edition のアドオン開発を整理して進めるための手順です。</p>
+<p class="tip"><b>翻訳について：</b>Microsoft公式記事「Add-On Development Workflow」をもとにした日本語訳です。コード・コマンド・ファイル名は原文のまま記載しています。仕様は更新されるため、ページ末尾の原文も確認してください。</p>
+<article class="doc"><div class="doc-meta">事前準備</div><h2>必要な知識とツール</h2><p>作業を始める前に、Learning Journey（学習ガイド）の内容を一通り学ぶか、少なくとも基本概念を理解しておきましょう。ビヘイビアーパックとリソースパックの作成、Minecraftで使われるJSON構文を理解し、Visual Studio CodeやBlockbenchなどのツールをインストールしておく必要があります。Gitなどのバージョン管理システムの基本も知っておくと役立ちます。</p></article>
+<article class="doc"><div class="doc-meta">STEP 1</div><h2>プロジェクトを計画する</h2><p>コードを書く前に、アドオンで何を実現するのかを決めます。</p><ul><li>必ず実装したい中心機能は何か</li><li>あると便利な追加機能は何か</li><li>対象ユーザーはカジュアルプレイヤー、熟練プレイヤー、それとも他のクリエイターか</li><li>どのプラットフォームをサポートするか</li></ul><p>Minecraft Creator Tools（MCTools）を使ってプロジェクトを開始すると、必要なフォルダーとファイル構成を自動で作成できます。手動で作成する場合の一般的な構成は次のとおりです。</p><pre><code>my_addon/
+├── behavior_pack/
+│   ├── manifest.json
+│   ├── pack_icon.png
+│   ├── blocks/ entities/ items/ recipes/
+│   ├── scripts/
+│   │   └── main.js
+│   ├── spawn_rules/ structures/
+│   └── texts/en_US.lang
+├── resource_pack/
+│   ├── manifest.json
+│   ├── pack_icon.png
+│   ├── animations/ animation_controllers/
+│   ├── entity/ models/ render_controllers/
+│   ├── textures/
+│   │   ├── blocks/ entity/ items/
+│   └── texts/en_US.lang
+├── README.md
+└── CHANGELOG.md</code></pre><p>実際に必要なフォルダーは、作るアドオンの内容によって異なります。</p></article>
+<article class="doc"><div class="doc-meta">STEP 2</div><h2>開発環境を準備する</h2><p>どのコードエディターでも開発できますが、Visual Studio Code（VS Code）にはBedrock開発向け拡張機能があるため便利です。</p><ul><li><b>Blockception's Minecraft Bedrock Development：</b>MinecraftのJSONやMolangの検証、入力補完、コード操作などを提供します。</li><li><b>Mojang's Minecraft Bedrock Debugger：</b>MinecraftとVS Codeのデバッグ機能を連携します。</li><li><b>Prettier：</b>JSONやTypeScriptなどのコードを整形します。Minecraft専用ではありませんが便利です。</li></ul><p>ほかにも、Blockbench（モデルエディター）、Snowstorm（パーティクルエディター）、Minecraft Creator Tools（プロジェクト作成ツール）が役立ちます。</p><p class="tip"><b>Node.js関連ツール：</b>アドオン開発に必要なNodeツールもインストールします。MCToolsでプロジェクトを作成した場合は、プロジェクト内で <code>npm i</code> を実行します。手動で準備した場合は、<code>@minecraft/server</code> などのパッケージと、開発依存関係として <code>@minecraft/core-build-tasks</code> などを明示的にインストールします。</p></article>
+<article class="doc"><div class="doc-meta">STEP 3</div><h2>作成してテストする</h2><p>開発では「作る → テストする → 改善する」のサイクルを繰り返します。</p><ol><li>追加する機能を計画する。</li><li>必要なJSON、Molang、TypeScriptなどを書く。</li><li>Minecraftに読み込ませてテストする。</li><li>問題をデバッグし、再度テストする。</li><li>バージョン管理を使っている場合は、作業を適宜コミットする。</li></ol><h3>プロジェクトの初期化</h3><p>MCToolsをWeb版またはコマンドラインで使ってプロジェクトを作成する方法がおすすめです。ディレクトリを用意したら、Nodeツールとライブラリをインストールします。</p><pre><code>npm i</code></pre><p>プロジェクトの <code>.env</code> ファイルを設定します。<code>PROJECT_NAME</code> はMinecraftのゲームフォルダーへ配置するときのアセット用フォルダー名、<code>MINECRAFT_PRODUCT</code> は標準インストール先の種類を指定します。通常版では <code>BedrockGDK</code>、Preview版では <code>PreviewGDK</code> を指定できます。標準以外の場所にMinecraftをインストールしている場合は、独自の配置先も指定できます。</p><pre><code>PROJECT_NAME="my_addon"
+MINECRAFT_PRODUCT="BedrockGDK"
+CUSTOM_DEPLOYMENT_PATH=""</code></pre><h3>テスト用ワールドを作る</h3><p>テスト用ワールドでは、次の設定をおすすめします。</p><ul><li>チートを有効にする</li><li>ゲームモードをクリエイティブにする</li><li>難易度を「ピースフル」にする</li></ul><p>アドオンの種類によっては、フラットワールドを使ったり、昼夜サイクルを停止したりすると便利です。</p><h3>ローカル環境へ配置してテストする</h3><p>開発中のアドオンをMinecraftでテストするには、シェルから <code>npx</code> で <code>local-deploy</code> スクリプトを実行する方法があります。</p><pre><code>npx just-scripts local-deploy</code></pre><p>このコマンドはTypeScriptをJavaScriptにコンパイルし、必要なファイルを開発フォルダーからローカルMinecraftのゲームフォルダーへコピーします。配置先と名前には、先ほどの <code>.env</code> の設定が使われます。次のように <code>--watch</code> を付けると、TypeScriptファイルの変更を監視し、変更に合わせて配置処理を続けます。</p><pre><code>npx just-scripts local-deploy --watch</code></pre><p>これにより、変更のたびにコマンドを実行し直す必要がなくなります。ただし、Minecraft側で変更を反映するには <code>/reload</code> が必要です。また、すべてのコンテンツがワールドを再起動せずに反映できるわけではありません。</p><p>別の方法として、Minecraftの <code>development_behavior_packs</code> や <code>development_resource_packs</code> フォルダーから開発ディレクトリへシンボリックリンクを作成する方法もあります。これは上級者向けの代替手段です。</p><h3>ホットリロード</h3><p>アドオンを変更するたびにMinecraftを終了・再起動する必要があるとは限りません。一部のコンテンツは、ゲーム内で <code>/reload</code> を実行すると再読み込みできます。</p><table><thead><tr><th>コンテンツ</th><th>ホットリロード</th></tr></thead><tbody><tr><td>ブロック定義</td><td>一部対応</td></tr><tr><td>エンティティ定義</td><td>一部対応</td></tr><tr><td>アイテム定義</td><td>一部対応</td></tr><tr><td>スクリプト</td><td>対応</td></tr><tr><td>テクスチャ</td><td>非対応</td></tr><tr><td>モデル</td><td>非対応</td></tr><tr><td>サウンド</td><td>非対応</td></tr></tbody></table><p>テクスチャやモデルなど、ホットリロードに対応していないコンテンツは、ワールドを完全に終了して再起動する必要があります。</p><h3>テストのポイント</h3><ul><li>VS CodeのTypeScript Language ServerやPrettierなどの検証機能を使い、ゲーム内に読み込む前にエラーを減らします。JavaScriptの代わりにTypeScriptを使うと、型チェックも利用できます。</li><li>すべてのアセットがゲーム内に表示され、コンテンツログにエラーが出ずにパックが読み込まれることを確認します。</li><li>翻訳データがある場合は、表示内容を確認します。</li><li>エンティティAI、アイテム・ブロックの相互作用、クラフトなど、機能ごとのテスト項目を作ります。</li><li>マルチプレイヤー環境でテストします。</li><li>ほかのアドオンを有効にした状態でもテストします。</li><li>サバイバルモードや高い難易度など、実際のプレイに近い設定でもテストします。</li></ul><p>JSONの書式ミスからエンティティが地面をすり抜ける問題まで、トラブルシューティング用のガイドも確認してください。</p></article>
+<article class="doc"><div class="doc-meta">STEP 4 · 任意</div><h2>バージョン管理を使う</h2><p>Gitなどのバージョン管理システムを使うと、プロジェクトの変更を「チェックポイント」として保存できます。新機能を試し、うまくいけば記録し、失敗したら元に戻せます。変更履歴も残ります。GitHubなどのサービスを使えば、コードを別の場所にバックアップできます。複数人で開発する場合にも、互いの作業を上書きせずに進めるために重要です。</p><ul><li><b>初期化（initialize）：</b>プロジェクトフォルダー内でGitを初期化し、リポジトリを作成します。</li><li><b>コミット（commit）：</b>変更をリポジトリに記録します。個々のコミットは確認・復元できます。</li><li><b>プッシュ（push）：</b>GitHubなどのリモートサーバーへコミットを送信し、バックアップや共同作業に使います。</li><li><b>ブランチ（branch）：</b>新機能など、別の開発ラインを分けて作業します。</li><li><b>マージ（merge）：</b>完成したブランチをメインブランチへ統合します。</li></ul><p>Gitの基本操作は次のとおりです。</p><pre><code># プロジェクトでGitを初期化
+git init
+
+# ファイルを追加してコミット
+git add .
+git commit -m "Add custom knight entity"
+
+# 新機能用のブランチを作成
+git checkout -b feature/custom-blocks
+
+# 完了したらmainへ戻して統合
+git checkout main
+git merge feature/custom-blocks</code></pre><p>コマンドラインを使わなくても、Visual Studio CodeにはGit連携機能があり、エディター内で多くの操作ができます。GitHub Desktopアプリも簡単に使える選択肢です。</p><ul><li><b>こまめにコミットする：</b>小さく目的を絞ったコミットは理解しやすく、取り消しもしやすくなります。</li><li><b>分かりやすいコミットメッセージを書く：</b>「騎士のAI経路探索を追加」のように変更内容を明確にします。</li><li><b>ブランチを使う：</b>実験中のコードを安定版から分離します。</li><li><b>定期的にプッシュする：</b>リモートリポジトリへバックアップします。</li></ul></article>
+<article class="doc"><div class="doc-meta">STEP 5</div><h2>リリースする</h2><p><code>just-scripts</code> のコマンドを使って、アドオンを配布用にパッケージ化できます。<code>mcaddon</code> コマンドはスクリプトとアセットをビルド・結合し、単一の <code>.mcaddon</code> ファイルにまとめます。</p><pre><code>npx just-scripts mcaddon</code></pre><p>パッケージを作成したら、必ずMinecraftでテストしてください。</p><p>アドオンをリリースするときは、セマンティックバージョニングの利用を検討しましょう。</p><ul><li><b>MAJOR.MINOR.PATCH：</b>例：<code>1.2.3</code></li><li><b>MAJOR：</b>互換性を壊す変更や大きな新機能。</li><li><b>MINOR：</b>後方互換性を保った新機能。</li><li><b>PATCH：</b>バグ修正のみ。</li></ul><p>バージョン番号は <code>manifest.json</code> に加え、ビルドスクリプト、変更履歴、関連ドキュメントにも反映します。以前のワールドが新しいアドオンで使えなくなるなど、互換性を壊す変更は特に明確に記録し、ユーザーが更新する方法も案内してください。</p></article>
+<section class="official-section"><div><div class="eyebrow">ORIGINAL DOCUMENT</div><h2>Microsoft公式の原文</h2><p>原文の更新・詳細・関連リンクはこちらで確認できます。翻訳は学習補助であり、最新仕様の確認には公式資料を優先してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/documents/addondevelopmentworkflow?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式原文を開く ↗</a></section>
+<p style="color:var(--muted);font-size:11px">出典：MicrosoftDocs/minecraft-creator — Add-On Development Workflow。原文はCC BY 4.0に基づき利用・翻訳しています。変更・翻訳を加えています。Microsoft / Mojang Studiosの公式翻訳ではありません。</p>
+</main><footer><span>Minecraft Creator 日本語ガイド</span><span><a href="../">トップへ戻る</a></span></footer></body></html>
