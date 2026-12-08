@@ -1,0 +1,49 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="カスタムレシピ制作 - Minecraft Creator 日本語ガイド"><title>カスタムレシピ制作 | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="topbar"><a class="brand" href="../../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../../#categories">カテゴリー</a><a href="../../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header><main class="section" style="padding-top:48px"><div class="eyebrow">CUSTOM RECIPES</div><h1 style="font-size:clamp(32px,5vw,52px)">クラフトレシピを<br><em>追加する</em></h1><p style="color:var(--muted)">ビヘイビアーパックにレシピJSONを追加すると、作業台やかまどなどで独自のクラフト・加工レシピを定義できます。</p>
+<article class="doc"><h2>レシピファイルの配置</h2><pre><code>My_BP/
+├── manifest.json
+└── recipes/
+    ├── custom_shaped.json
+    └── custom_shapeless.json</code></pre><p>レシピJSONにはformat_version、minecraft:recipe_shapedまたはminecraft:recipe_shapelessなどの定義を記述します。</p></article>
+<article class="doc"><h2> shapedレシピの例</h2><p>材料の配置パターンが決まっているレシピです。</p><pre><code>{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "demo:custom_recipe"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "AA",
+      " B"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:iron_ingot"
+      },
+      "B": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "demo:custom_item",
+      "count": 1
+    }
+  }
+}</code></pre><p><code>pattern</code>は材料の配置を文字で表し、<code>key</code>で各文字に対応するアイテムを指定します。空白は材料を置かないマスです。</p></article>
+<article class="doc"><h2> shapelessレシピの考え方</h2><p>材料の配置順を問わないレシピには <code>minecraft:recipe_shapeless</code> を使用します。<code>ingredients</code> 配列に必要な材料を並べ、<code>result</code> に完成品を指定します。</p><pre><code>{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "demo:mix_recipe"
+    },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:coal" },
+      { "item": "minecraft:iron_ingot" }
+    ],
+    "result": {
+      "item": "demo:custom_item",
+      "count": 1
+    }
+  }
+}</code></pre></article>
+<article class="doc"><h2>よくある確認ポイント</h2><ul><li>ファイルがビヘイビアーパックの <code>recipes/</code> にあるか。</li><li>identifierが重複していないか。</li><li>材料と結果のアイテムIDが存在するか。</li><li>タグがレシピの種類に合っているか。</li><li>JSONのカンマや括弧に誤りがないか。</li></ul></article><section class="official-section"><div><div class="eyebrow">OFFICIAL SOURCE</div><h2>公式ドキュメント</h2><p>このページは公式資料を参考に日本語で要約・再構成した学習用ガイドです。構文や対応バージョンは更新されるため、実装前に原文を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/recipesreference/examples/recipedefinitions/minecraftrecipe_shaped?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式資料を開く ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：Microsoft Learn / MicrosoftDocs/minecraft-creator。原文ライセンス CC BY 4.0。翻訳・要約・構成変更を行った非公式資料です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../../">トップへ戻る</a></footer></body></html>
