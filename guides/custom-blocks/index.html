@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="カスタムブロック制作 - Minecraft Creator 日本語ガイド"><title>カスタムブロック制作 | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="topbar"><a class="brand" href="../../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../../#categories">カテゴリー</a><a href="../../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header><main class="section" style="padding-top:48px"><div class="eyebrow">CUSTOM BLOCKS</div><h1 style="font-size:clamp(32px,5vw,52px)">カスタムブロックを<br><em>作成する</em></h1><p style="color:var(--muted)">独自ブロックは、ビヘイビアーパックでブロックの識別子やコンポーネントを定義し、リソースパックでテクスチャや見た目を登録して作ります。</p>
+<article class="doc"><h2>基本のフォルダー構成</h2><pre><code>My_BP/
+├── manifest.json
+└── blocks/
+    └── custom_block.json
+
+My_RP/
+├── manifest.json
+├── blocks.json
+└── textures/
+    ├── terrain_texture.json
+    └── blocks/
+        └── custom_block.png</code></pre></article>
+<article class="doc"><h2>ブロック定義の例</h2><pre><code>{
+  "format_version": "1.20.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "demo:custom_block",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:friction": 0.6,
+      "minecraft:map_color": "#5B8C54",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "custom_block",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}</code></pre><p>コンポーネントの利用可否や書式はformat_versionとゲームのバージョンに依存します。上記は仕組みを説明する例であり、最新のStable仕様と照合してください。</p></article>
+<article class="doc"><h2>テクスチャを登録する</h2><p>RPの <code>textures/terrain_texture.json</code> で、ブロック定義から参照するテクスチャ名と画像ファイルを結び付けます。</p><pre><code>{
+  "resource_pack_name": "My RP",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "custom_block": {
+      "textures": "textures/blocks/custom_block"
+    }
+  }
+}</code></pre><p>ブロックの識別子、テクスチャ名、画像パスはそれぞれ別の値です。名前の不一致や大文字・小文字の違いに注意してください。</p></article>
+<article class="doc"><h2>テストと確認</h2><p>ワールドでBPとRPを有効にし、コマンドでブロックを取得して確認します。</p><pre><code>/give @s demo:custom_block</code></pre><p>ブロックが取得できない場合はBP側のJSONとidentifier、テクスチャだけ表示されない場合はRP側のatlas登録や画像パスを調べます。</p></article><section class="official-section"><div><div class="eyebrow">OFFICIAL SOURCE</div><h2>公式ドキュメント</h2><p>このページは公式資料を参考に日本語で要約・再構成した学習用ガイドです。構文や対応バージョンは更新されるため、実装前に原文を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/documents/customblocks?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式資料を開く ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：Microsoft Learn / MicrosoftDocs/minecraft-creator。原文ライセンス CC BY 4.0。翻訳・要約・構成変更を行った非公式資料です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../../">トップへ戻る</a></footer></body></html>
