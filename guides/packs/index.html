@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ビヘイビアーパックとリソースパック | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../assets/style.css"></head><body><header class="topbar"><a class="brand" href="../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../#categories">カテゴリー</a><a href="../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header><main class="section" style="padding-top:48px"><div class="eyebrow">PACK FUNDAMENTALS</div><h1 style="font-size:clamp(32px,5vw,52px)">2種類のパックを<br><em>理解しよう</em></h1><p style="color:var(--muted)">Minecraft Bedrock Editionのアドオンは、主にビヘイビアーパックとリソースパックで構成されます。目的に応じて役割を分けて作成します。</p><article class="doc"><div class="doc-meta">RESOURCE PACK</div><h2>リソースパック（Resource Pack）</h2><p>リソースパックは、カスタムモデル、サウンド、テクスチャなど、ゲーム内の見た目や音に関するファイルをまとめるフォルダー構成です。</p><h3>基本的なフォルダー例</h3><pre><code>My_RESOURCE_Pack/
+├── manifest.json
+├── pack_icon.png
+├── textures/
+│   ├── blocks/
+│   └── items/
+├── models/
+├── entity/
+├── sounds/
+└── texts/
+    └── en_US.lang</code></pre><p>実際に必要なフォルダーは追加するコンテンツによって変わります。たとえばブロックのテクスチャを追加する場合は <code>textures/blocks/</code> に画像を配置し、対応するテクスチャ定義から参照します。</p><h3>Windowsで開発用フォルダーを開く</h3><p>Windowsの標準版Minecraftでは、公式チュートリアルに次の場所が案内されています。</p><pre><code>%appdata%\Minecraft Bedrock\users\shared\games\com.mojang\development_resource_packs</code></pre><p>この中に自分のリソースパック用フォルダーを作成します。Preview版やインストール形態によって場所が異なる場合があります。</p><a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/ResourcePack?view=minecraft-bedrock-stable" target="_blank" rel="noopener">Microsoft公式：リソースパック入門 ↗</a></article><article class="doc"><div class="doc-meta">BEHAVIOR PACK</div><h2>ビヘイビアーパック（Behavior Pack）</h2><p>ビヘイビアーパックは、エンティティの動作、戦利品ドロップ、スポーンルール、アイテム、レシピ、取引テーブルなど、ゲームプレイの挙動を追加・変更するファイルをまとめます。</p><h3>基本的なフォルダー例</h3><pre><code>My_BEHAVIOR_Pack/
+├── manifest.json
+├── pack_icon.png
+├── entities/
+├── items/
+├── blocks/
+├── recipes/
+├── loot_tables/
+├── spawn_rules/
+└── scripts/
+    └── main.js</code></pre><p>たとえばエンティティのJSONファイルでコンポーネントやAIの動作を設定できます。公式チュートリアルでは、牛に <code>minecraft:behavior.nearest_attackable_target</code> や <code>minecraft:behavior.melee_attack</code> を追加し、プレイヤーを攻撃する例が紹介されています。</p><pre><code>"minecraft:behavior.melee_attack": {
+  "priority": 3
+},
+"minecraft:attack": {
+  "damage": 3
+}</code></pre><p>ビヘイビアーパックのmanifestでは、データモジュールの <code>type</code> に <code>data</code> を指定します。</p><a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/BehaviorPack?view=minecraft-bedrock-stable" target="_blank" rel="noopener">Microsoft公式：ビヘイビアーパック入門 ↗</a></article><article class="doc"><div class="doc-meta">PACK LINKING</div><h2>2つのパックを連携させる</h2><p>カスタムエンティティやアイテムの見た目を表示するには、ビヘイビアーパックとリソースパックの両方が必要になる場合があります。ビヘイビアーパックの <code>manifest.json</code> にある <code>dependencies</code> で、対応するリソースパックのUUIDとバージョンを指定して関連付けます。</p><pre><code>"dependencies": [
+  {
+    "uuid": "リソースパックのheader.uuidと同じUUID",
+    "version": [1, 0, 0]
+  }
+]</code></pre><p>UUIDは実際のリソースパックの <code>header.uuid</code> と完全に一致させます。モジュールUUIDとは別の値です。</p></article><article class="doc"><div class="doc-meta">TESTING</div><h2>テストとトラブルシューティング</h2><ol><li><code>development_behavior_packs</code> と <code>development_resource_packs</code> にそれぞれのパックを配置します。</li><li>Minecraftを起動し、テスト用ワールドを作成します。</li><li>ワールド設定でビヘイビアーパックとリソースパックを有効にします。</li><li>ゲーム内で機能や見た目を確認します。</li><li>コンテンツログを確認し、JSONやファイル配置のエラーを修正します。</li></ol><p>公式チュートリアルでは、サンプルパックと比較してフォルダー構成を確認する方法も案内されています。</p></article><section class="official-section"><div><div class="eyebrow">SOURCE</div><h2>出典</h2><p>Microsoft Learnの「Introduction to Resource Packs」「Introduction to Behavior Packs」を参照して日本語で要約・再構成しています。</p></div><a class="primary" href="https://github.com/MicrosoftDocs/minecraft-creator" target="_blank" rel="noopener">原文リポジトリ ↗</a></section><p style="font-size:11px;color:var(--muted)">原文ライセンス：CC BY 4.0。翻訳・要約・構成変更を加えています。Microsoft / Mojang Studiosの公式翻訳ではありません。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../">トップへ戻る</a></footer></body></html>
