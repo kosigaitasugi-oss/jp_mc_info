@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minecraft Bedrock Edition のアドオン制作・Script APIを日本語で学ぶガイド">
+  <meta name="theme-color" content="#101812">
+  <title>Minecraft Creator 日本語ガイド</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a>
+    <nav><a href="#guide">ガイド</a><a href="#categories">カテゴリー</a><a href="#official">公式ドキュメント</a></nav>
+    <a class="github" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> BEDROCK EDITION · STABLE</div>
+      <h1>統合版アドオン開発を、<br><em>日本語で。</em></h1>
+      <p>Microsoft公式ドキュメントを参考に、アドオン制作やScript APIの知識を日本語で整理したガイドです。</p>
+      <div class="searchbox">
+        <span>⌕</span><input id="search" type="search" placeholder="例：manifest.json、Script API、エンティティ…" aria-label="ガイドを検索">
+        <kbd>/</kbd>
+      </div>
+      <div class="hero-links">
+        <a class="primary" href="#categories">ガイドを読む <b>→</b></a>
+        <a class="secondary" href="https://learn.microsoft.com/en-us/minecraft/creator/?view=minecraft-bedrock-stable" target="_blank" rel="noopener">Microsoft公式サイト ↗</a>
+      </div>
+      <div class="hero-note">※非公式の学習用サイトです。Microsoft / Mojang Studios とは提携していません。</div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="section-heading"><div><div class="eyebrow">EXPLORE</div><h2>カテゴリーから探す</h2></div><span id="result-count">6 件</span></div>
+      <div id="cards" class="cards">
+        <a class="card" data-search="はじめに 開発環境 アドオン 基本" href="#guide"><span class="card-icon green">⌂</span><h3>はじめに</h3><p>開発環境、アドオンの基本、制作の流れ。</p><span class="card-foot">基礎ガイド <b>→</b></span></a>
+        <a class="card" data-search="manifest json マニフェスト uuid バージョン" href="#manifest"><span class="card-icon blue">{ }</span><h3>manifest.json</h3><p>アドオンの名前、UUID、バージョン、モジュール。</p><span class="card-foot">設定ファイル <b>→</b></span></a>
+        <a class="card" data-search="script api javascript スクリプト" href="#script-api"><span class="card-icon purple">JS</span><h3>Script API</h3><p>JavaScriptでワールドやプレイヤーを操作。</p><span class="card-foot">APIガイド <b>→</b></span></a>
+        <a class="card" data-search="ビヘイビアーパック behavior pack" href="#guide"><span class="card-icon orange">▦</span><h3>ビヘイビアーパック</h3><p>エンティティやアイテムなどの動作を定義。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
+        <a class="card" data-search="リソースパック resource pack テクスチャ" href="#guide"><span class="card-icon pink">▧</span><h3>リソースパック</h3><p>テクスチャ、モデル、サウンドなどの見た目。</p><span class="card-foot">制作ガイド <b>→</b></span></a>
+        <a class="card" data-search="コマンド json minecraft" href="#guide"><span class="card-icon yellow">⌘</span><h3>コマンド・JSON</h3><p>コマンドや各種JSONファイルの基礎。</p><span class="card-foot">リファレンス <b>→</b></span></a>
+      </div>
+      <p id="no-results" class="no-results" hidden>一致するガイドがありません。別のキーワードで検索してください。</p>
+    </section>
+
+    <section id="guide" class="section content-section">
+      <div class="section-heading"><div><div class="eyebrow">QUICK START</div><h2>まずはここから</h2></div></div>
+      <article class="doc" id="manifest">
+        <div class="doc-meta">基本知識 / ファイル構成</div><h3>manifest.json とは？</h3>
+        <p>manifest.json は、Minecraftにアドオンの情報を伝えるための設定ファイルです。パックの名前、説明、UUID、バージョン、使用するモジュールなどを記述します。</p>
+        <pre><code>{
+  "format_version": 2,
+  "header": {
+    "name": "サンプルアドオン",
+    "description": "アドオンの説明",
+    "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy",
+      "version": [1, 0, 0]
+    }
+  ]
+}</code></pre>
+        <p class="tip"><b>ポイント：</b> UUIDはパックやモジュールを識別するための一意なIDです。実際に使用するときは、例のUUIDをそのまま使わず新しく生成してください。</p>
+      </article>
+      <article class="doc" id="script-api">
+        <div class="doc-meta">JavaScript / Script API</div><h3>Script API とは？</h3>
+        <p>Script APIを使うと、JavaScriptからプレイヤー、エンティティ、アイテム、ワールドイベントなどを操作できます。利用できるAPIや仕様は、Minecraftのバージョンと依存関係に左右されます。</p>
+        <pre><code>import { world } from "@minecraft/server";
+
+world.afterEvents.playerSpawn.subscribe((event) => {
+  const player = event.player;
+  player.sendMessage("ワールドへようこそ！");
+});</code></pre>
+        <p class="tip"><b>注意：</b> API名・イベント・引数はバージョンによって変更される場合があります。実装前に対応するStable版の公式リファレンスを確認してください。</p>
+      </article>
+    </section>
+
+    <section class="official-section" id="official">
+      <div><div class="eyebrow">OFFICIAL SOURCE</div><h2>最新情報は公式リファレンスで確認</h2><p>このサイトは学習用の日本語ガイドです。最新の仕様、API定義、サンプルコードはMicrosoft公式ドキュメントを必ず確認してください。</p></div>
+      <a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式ドキュメントを開く ↗</a>
+    </section>
+  </main>
+
+  <footer><span>© Minecraft Creator 日本語ガイド</span><span>非公式ファンメイド資料 · <a href="https://learn.microsoft.com/en-us/minecraft/creator/?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式ドキュメント</a></span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
