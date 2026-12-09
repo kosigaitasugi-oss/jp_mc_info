@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="/execute コマンド詳細 - Minecraft Creator 日本語ガイド"><title>/execute コマンド詳細 | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><a class="brand" href="../../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../../#categories">カテゴリー</a><a href="../../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header>
+<main class="section" style="padding-top:48px"><div class="eyebrow">COMMAND REFERENCE</div><h1 style="font-size:clamp(32px,5vw,52px)">/execute コマンド詳細</h1><p style="color:var(--muted)">Minecraft Bedrock Edition向けの日本語学習ガイドです。コードブロック右上の「コピー」から、そのままコピーできます。</p><article class="doc"><h2>/executeの用途</h2><p>/executeは実行者・位置・向き・ディメンション・条件などを切り替えて別のコマンドを実行します。Bedrock版とJava版の構文を混同しないようにします。</p><pre><code># 実行者ごとに実行
+/execute as @a run say hello
+
+# タグを持つプレイヤーに効果
+/execute as @a[tag=oni1] run effect @s weakness 5 1 true
+
+# 座標を基準にブロックを確認
+/execute positioned 0 64 0 if block ~ ~-1 ~ stone run say 足元は石です</code></pre><p class="tip">構文はゲームバージョンで変わる場合があります。ゲーム内ヘルプと公式リファレンスを優先してください。</p></article><section class="official-section"><div><div class="eyebrow">OFFICIAL SOURCE</div><h2>公式ドキュメント</h2><p>このページは公式資料を参考に要約・再構成した非公式の学習資料です。仕様・対応バージョンは更新されるため、実装前に原文を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/execute?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式資料を開く ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：Microsoft Learn / MicrosoftDocs/minecraft-creator。原文ライセンス CC BY 4.0。日本語で要約・再構成した資料です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../../">トップへ戻る</a></footer><script src="../../assets/nav.js"></script></body></html>
