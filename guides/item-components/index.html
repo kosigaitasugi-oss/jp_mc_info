@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="アイテムコンポーネント - Minecraft Creator 日本語ガイド"><title>アイテムコンポーネント | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><a class="brand" href="../../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../../#categories">カテゴリー</a><a href="../../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header>
+<main class="section" style="padding-top:48px"><div class="eyebrow">ITEM COMPONENTS</div><h1 style="font-size:clamp(32px,5vw,52px)">アイテムコンポーネント</h1><p style="color:var(--muted)">Minecraft Bedrock Edition向けの日本語学習ガイドです。コードブロック右上の「コピー」から、そのままコピーできます。</p><article class="doc"><h2>アイテムコンポーネント</h2><p>アイテム定義のcomponentsで最大スタック数、耐久値、食料、使用時の動作などを指定します。</p><pre><code>{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": { "identifier": "demo:sample_item" },
+    "components": { "minecraft:max_stack_size": 16 }
+  }
+}</code></pre><h2>確認すること</h2><ul><li>identifierに名前空間を付ける。</li><li>format_versionとコンポーネント仕様を合わせる。</li><li>アイコンやテクスチャの参照をRP側で設定する。</li><li>取得・使用・スタック動作をゲーム内で確認する。</li></ul></article><section class="official-section"><div><div class="eyebrow">OFFICIAL SOURCE</div><h2>公式ドキュメント</h2><p>このページは公式資料を参考に要約・再構成した非公式の学習資料です。仕様・対応バージョンは更新されるため、実装前に原文を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式資料を開く ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：Microsoft Learn / MicrosoftDocs/minecraft-creator。原文ライセンス CC BY 4.0。日本語で要約・再構成した資料です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../../">トップへ戻る</a></footer><script src="../../assets/nav.js"></script></body></html>
