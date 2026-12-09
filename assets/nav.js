@@ -6,9 +6,10 @@
     ["リファレンス", [["コマンド","/guides/commands/"],["Molang","/guides/molang/"],["JSON・スキーマ","/guides/json-schemas/"],["バニラコンテンツ一覧","/guides/vanilla-reference/"]]],
     ["ツール・資料", [["Block Wizard","/guides/block-wizard/"],["Entity Wizard","/guides/entity-wizard/"],["Bedrock Editor","/guides/bedrock-editor/"],["公式ドキュメント","https://learn.microsoft.com/en-us/minecraft/creator/?view=minecraft-bedrock-stable"]]]
   ];
-  const path = location.pathname.replace(/index\.html$/, "");
+  const base = new URL(document.currentScript.src).pathname.replace(/\/assets\/nav\.js$/, "");
+  const path = location.pathname.replace(base, "").replace(/index\.html$/, "") || "/";
   const aside=document.createElement("aside"); aside.className="docs-sidebar"; aside.id="docs-sidebar";
-  aside.innerHTML='<div class="sidebar-head"><a href="/">Minecraft Creator <small>日本語ガイド</small></a><button class="sidebar-close" aria-label="メニューを閉じる">×</button></div><div class="sidebar-search"><input type="search" placeholder="メニューを検索…" aria-label="メニューを検索"></div><nav aria-label="ドキュメント">';
+  aside.innerHTML='<div class="sidebar-head"><a href="${base}/">Minecraft Creator <small>日本語ガイド</small></a><button class="sidebar-close" aria-label="メニューを閉じる">×</button></div><div class="sidebar-search"><input type="search" placeholder="メニューを検索…" aria-label="メニューを検索"></div><nav aria-label="ドキュメント">';
   for(const [group,items] of groups){const section=document.createElement("section");section.className="sidebar-group";const h=document.createElement("h2");h.textContent=group;section.append(h);const ul=document.createElement("ul");for(const [label,url] of items){const li=document.createElement("li");const a=document.createElement("a");a.textContent=label;a.href=url.startsWith("/") ? base+url : url;if(url.startsWith("/") && (path===url || (url!=="/" && path.startsWith(url))))a.classList.add("active");li.append(a);ul.append(li)}section.append(ul);aside.querySelector("nav").append(section)}
   document.body.prepend(aside);
   const toggle=document.createElement("button");toggle.className="sidebar-toggle";toggle.textContent="☰ メニュー";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","docs-sidebar");document.body.append(toggle);
