@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Script API：ディメンション操作 - Minecraft Creator 日本語ガイド"><title>Script API：ディメンション操作 | Minecraft Creator 日本語ガイド</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="topbar"><a class="brand" href="../../"><span class="cube">◆</span><span>MINECRAFT CREATOR<small>日本語ガイド</small></span></a><nav><a href="../../#categories">カテゴリー</a><a href="../../#official">公式資料</a></nav><a class="github" href="https://github.com/kosigaitasugi-oss/jp_mc_info">GitHub</a></header>
+<main class="section" style="padding-top:48px"><div class="eyebrow">SCRIPT API</div><h1 style="font-size:clamp(32px,5vw,52px)">Script API：ディメンション操作</h1><p style="color:var(--muted)">Minecraft Bedrock Edition向けの日本語学習ガイドです。コードブロック右上の「コピー」から、そのままコピーできます。</p><article class="doc"><h2>ディメンションの取得</h2><p>Worldからoverworld・nether・the_endなどのDimensionを取得し、その中でエンティティ検索やスポーンを行います。</p><pre><code>import { world } from "@minecraft/server";
+
+const overworld = world.getDimension("overworld");
+const players = overworld.getPlayers();
+
+for (const player of players) {
+  player.sendMessage("オーバーワールドにいます");
+}</code></pre><p>同じ座標でもディメンションが違えば別の場所です。操作対象のDimensionを明示してください。</p></article><section class="official-section"><div><div class="eyebrow">OFFICIAL SOURCE</div><h2>公式ドキュメント</h2><p>このページは公式資料を参考に要約・再構成した非公式の学習資料です。仕様・対応バージョンは更新されるため、実装前に原文を確認してください。</p></div><a class="primary" href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/dimension?view=minecraft-bedrock-stable" target="_blank" rel="noopener">公式資料を開く ↗</a></section><p style="font-size:11px;color:var(--muted)">出典：Microsoft Learn / MicrosoftDocs/minecraft-creator。原文ライセンス CC BY 4.0。日本語で要約・再構成した資料です。</p></main><footer><span>Minecraft Creator 日本語ガイド</span><a href="../../">トップへ戻る</a></footer><script src="../../assets/nav.js"></script></body></html>
