@@ -39,3 +39,11 @@ body:has(.docs-sidebar) .topbar{padding-left:300px}
 body:has(.docs-sidebar) footer{margin-left:278px}
 body:has(.docs-sidebar) .official-section{max-width:100%}
 @media(max-width:850px){.docs-sidebar{top:0;width:min(310px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:10px 0 40px #0008}.docs-sidebar.open{transform:translateX(0)}.sidebar-close{display:block}.sidebar-toggle{display:block}body:has(.docs-sidebar) main{margin-left:0;max-width:100%}body:has(.docs-sidebar) .topbar{padding-left:18px}body:has(.docs-sidebar) footer{margin-left:0}}
+
+/* Copyable code blocks */
+.doc pre{position:relative;overflow:auto;padding:18px 16px 16px;background:#080d0a;border:1px solid #29382e;border-radius:10px;color:#d9f3df;line-height:1.65;font-size:13px}
+.doc pre code{white-space:pre;display:block;padding-right:76px}
+.copy-code{position:absolute;top:8px;right:8px;border:1px solid #48634f;border-radius:6px;padding:5px 9px;background:#1a2b20;color:#d9f3df;font-size:11px;cursor:pointer}
+.copy-code:hover{background:#294431}
+.doc h2{scroll-margin-top:24px}.doc .tip{border-left:3px solid var(--green);padding:10px 14px;background:#142018;border-radius:0 7px 7px 0}
+.doc table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}.doc th,.doc td{border:1px solid #34463a;padding:9px;text-align:left}
