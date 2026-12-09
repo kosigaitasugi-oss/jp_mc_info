@@ -24,3 +24,18 @@ main.section>.official-section{width:100%;max-width:1072px}
   .doc pre{font-size:11px;padding:13px}
   main.section>.official-section{margin:24px 0 40px;padding:22px}
 }
+
+/* Microsoft Learn-inspired documentation sidebar */
+.docs-sidebar{position:fixed;z-index:20;top:76px;bottom:0;left:0;width:278px;overflow-y:auto;background:#101813;border-right:1px solid var(--line);padding:18px 14px 30px}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:800}
+.sidebar-head a{color:var(--text);text-decoration:none}.sidebar-head small{display:block;color:var(--green);font-size:10px;letter-spacing:.08em}
+.sidebar-close{display:none;background:none;border:0;color:var(--muted);font-size:24px}
+.sidebar-search{padding:14px 2px}.sidebar-search input{width:100%;background:#0b100d;border:1px solid var(--line);border-radius:7px;padding:9px 10px;color:var(--text);font:inherit;font-size:12px;outline:none}
+.sidebar-group{margin:8px 0 18px}.sidebar-group h2{margin:0 0 7px;padding:0 9px;color:#8da394;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.sidebar-group ul{list-style:none;padding:0;margin:0}.sidebar-group li{margin:2px 0}.sidebar-group a{display:block;padding:7px 10px;border-radius:6px;color:#c3d0c6;text-decoration:none;font-size:12px;line-height:1.45;border-left:2px solid transparent}.sidebar-group a:hover{background:#1b2920;color:#fff}.sidebar-group a.active{background:#1b3423;color:#91efaa;border-left-color:var(--green);font-weight:700}
+.sidebar-toggle{display:none;position:fixed;z-index:21;left:12px;bottom:14px;border:1px solid #45634d;background:#14251a;color:#c9f5d2;border-radius:999px;padding:10px 15px;font:inherit;font-size:12px;box-shadow:0 6px 24px #0008}
+body:has(.docs-sidebar) main{margin-left:278px;max-width:calc(100% - 278px)}
+body:has(.docs-sidebar) .topbar{padding-left:300px}
+body:has(.docs-sidebar) footer{margin-left:278px}
+body:has(.docs-sidebar) .official-section{max-width:100%}
+@media(max-width:850px){.docs-sidebar{top:0;width:min(310px,86vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:10px 0 40px #0008}.docs-sidebar.open{transform:translateX(0)}.sidebar-close{display:block}.sidebar-toggle{display:block}body:has(.docs-sidebar) main{margin-left:0;max-width:100%}body:has(.docs-sidebar) .topbar{padding-left:18px}body:has(.docs-sidebar) footer{margin-left:0}}
